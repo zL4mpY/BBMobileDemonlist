@@ -8,5 +8,18 @@
     "verifier": "davidsayscargovroom",
     "verification": "https://youtu.be/jH9E1zTTenw?si=43wkalkj5PgRXiQd",
     "percentToQualify": 51,
-    "records": []
+    "records": [
+        {
+            "user": "Tigero27",
+            "link": "https://youtu.be/wVJUburYT-k?si=SXAV6u_LCXt0zGTi",
+            "percent": 100,
+            "hz": 60
+        },
+        {
+            "user": "ObjectiveSplat",
+            "link": "https://youtu.be/aQbZPxP4nrs?si=7HS8OX5Lu81LQwL-",
+            "percent": 100,
+            "hz": 120
+        }
+    ]
 }
