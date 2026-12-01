@@ -10,6 +10,12 @@
     "percentToQualify": 58,
     "records": [
         {
+            "user": "ObjectiveSplat",
+            "link": "https://youtu.be/3wmpNX7Vpu0?is=4rXg49Sn3BX_tXtz",
+            "percent": 99,
+            "hz": 120
+        },
+        {
             "user": "enimeoww",
             "link": "https://youtu.be/EL8yvGsLNUs?si=y9o0GQr1Ky4AjrOW",
             "percent": 100,
@@ -31,12 +37,6 @@
             "user": "Fernando362721",
             "link": "https://youtu.be/yGI83pjPEnM?is=9u65vkqb3azNjuzs",
             "percent": 100,
-            "hz": 120
-        },
-        {
-            "user": "ObjectiveSplat",
-            "link": "https://youtu.be/3wmpNX7Vpu0?is=4rXg49Sn3BX_tXtz",
-            "percent": 99,
             "hz": 120
         }
     ]
