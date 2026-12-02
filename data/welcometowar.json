@@ -1,13 +1,13 @@
 {
-    "id": "110628",
+    "id": 110628,
     "name": "Welcome To War",
-    "author": "Harkbian",
+    "author": "syn32x",
     "creators": [
-        "Harkbian"
+        "syn32x"
     ],
-    "verifier": "Harkbian",
+    "verifier": "syn32x",
     "verification": "https://youtu.be/OhZL-5F51N0",
-    "percentToQualify": "49",
+    "percentToQualify": 49,
     "records": [
         {
             "user": "Fernando362721",

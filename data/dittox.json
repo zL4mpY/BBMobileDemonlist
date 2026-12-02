@@ -1,13 +1,13 @@
 {
-    "id": "144178",
+    "id": 144178,
     "name": "DittoX",
-    "author": "Harkbian",
+    "author": "syn32x",
     "creators": [
-        "Harkbian"
+        "syn32x"
     ],
-    "verifier": "Harkbian",
+    "verifier": "syn32x",
     "verification": "https://youtu.be/z4Q3_G_YtdQ",
-    "percentToQualify": "50",
+    "percentToQualify": 50,
     "records": [
         {
             "user": "enimeoww",
