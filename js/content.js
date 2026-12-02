@@ -46,6 +46,16 @@ export async function fetchEditors() {
     }
 }
 
+export async function fetchRules() {
+    try {
+        const rulesResults = await fetch(`${dir}/_rules.json`);
+        const rules = await rulesResults.json();
+        return rules;
+    } catch {
+        return null;
+    }
+}
+
 export async function fetchLeaderboard() {
     const list = await fetchList();
 

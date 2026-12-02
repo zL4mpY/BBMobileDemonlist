@@ -1,7 +1,7 @@
 import { store } from "../main.js";
 import { embed } from "../util.js";
 import { score } from "../score.js";
-import { fetchEditors, fetchList } from "../content.js";
+import { fetchEditors, fetchList, fetchRules } from "../content.js";
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
@@ -97,50 +97,23 @@ export default {
                             </li>
                         </ol>
                     </template>
-                    <h3>Submission Requirements</h3>
-                    <p>
-                        Achieved the record without using hacks
-                    </p>
-                    <p>
-                        Achieved the record on the level that is listed on the site - please check the level ID before you submit a record
-                    </p>
-                    <p>
-                        The recording must have a previous attempt and entire death animation shown before the completion, unless the completion is on the first attempt.
-                    </p>
-                    <p>
-                        After reaching the 100% end screen, you must show the level menu to confirm your placement on the in-game leaderboard
-                    </p>
-                    <p>
-                        Do not use secret routes or bug routes
-                    </p>
-                    <p>
-                        Do not use easy modes, only a record of the unmodified level qualifies (except if the level was beaten on verified LDM copy)
-                    </p>
-                    <p>
-                        Records for legacy list levels do not get accepted
-                    </p>
-                    <h3>Skip categories</h3>
-                    <h6>Type 1: Always Allowed</h6>
-                    <p>Skips that minimally affect the level's difficulty or increase its challenge.</p>
 
-                    <h6>Type 2: Conditionally Allowed</h6>
-                    <p>Skips that significantly reduce the difficulty. These are permitted only if unpatched (submissions made before a patch will not be retroactively disqualified).</p>
-
-                    <h6>Type 3: Strictly Prohibited</h6>
-                    <p>Skips involving secret routes or bypassing major challenges.</p>
-
-                    <h3>Recommended recording software</h3>
-                    <h6>iOS:</h6>
-                    <p>Built-in iOS screen recording</p>
-                    <p>Record It!</p>
-
-                    <h6>Android:</h6>
-                    <p>Built-in Android screen recording</p>
-                    <p>DU Recorder</p>
-                    <p>Mobizen</p>
-                    <p>XRecorder</p>
-                    <p>AZ Screen Recorder</p>
-
+                    <template v-for="(rule, rIndex) in rules" :key="'rule-' + rIndex" class="rule-block">
+                        <component :is="'h' + rule.severity">{{ rule.name }}</component>
+                        <template v-for="(item, iIndex) in rule.content">
+                            <p v-if="!item.content" :key="'str-' + iIndex">
+                              {{ item }}
+                            </p>
+                          <template v-else>
+                            <component :is="'h' + item.severity" :key="'sub-h-' + iIndex">
+                              {{ item.name }}
+                            </component>
+                            <p v-for="(subItem, sIndex) in item.content" :key="'sub-p-' + iIndex + '-' + sIndex">
+                              {{ subItem }}
+                            </p>
+                          </template>
+                        </template>
+                    </template>
                 </div>
             </div>
         </main>
@@ -156,7 +129,7 @@ export default {
         store
     }),
     computed: {
-        filteredList() {    
+        filteredList() {
             if (!this.searchQuery) return this.list;
             return this.list.filter(([level, err]) => {
                 if (!level || !level.name) return false;
@@ -186,6 +159,7 @@ export default {
         // Hide loading spinner
         this.list = await fetchList();
         this.editors = await fetchEditors();
+        this.rules = await fetchRules();
 
         // Error handling
         if (!this.list) {
@@ -202,6 +176,9 @@ export default {
             );
             if (!this.editors) {
                 this.errors.push("Failed to load list editors.");
+            }
+            if (!this.rules) {
+                this.errors.push("Failed to load list rules.");
             }
         }
 
@@ -222,12 +199,12 @@ export default {
             let elementId = "level-" + this.getRank(this.selectedLevel)
             document.getElementById("search-bar").value = ""
             this.searchQuery = ""
-            
+
             setTimeout(() => {
                 let element = document.getElementById(elementId)
                 document.getElementById("list-container").scrollTop = element.offsetTop
             }, 100);
-            
+
         }
     },
 };
