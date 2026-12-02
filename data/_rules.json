@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Submission Requirements",
+    "severity": 3,
+    "content": [
+      "Achieved the record on a mobile device (a phone or a tablet running Android, iOS or HarmonyOS)",
+      "Achieved the record without using hacks",
+      "Achieved the record on the level that is listed on the site - please check the level ID before you submit a record",
+      "The recording must have a previous attempt and entire death animation shown before the completion, unless the completion is on the first attempt.",
+      "After reaching the 100% end screen, you must show the level menu to confirm your placement on the in-game leaderboard",
+      "Do not use secret routes or extreme bug routes",
+      "Do not use easy modes, only a record of the unmodified level qualifies (except if the level was beaten on a verified LDM copy)",
+      "Records for legacy list levels do not get accepted"
+    ]
+  },
+  {
+    "name": "Skip Categories",
+    "severity": 3,
+    "content": [
+      {
+        "name": "Type 1: Always Allowed",
+        "severity": 6,
+        "content": [
+          "Skips that minimally affect the level's difficulty or increase its challenge."
+        ]
+      },
+      {
+        "name": "Type 2: Conditionally Allowed",
+        "severity": 6,
+        "content": [
+          "Skips that significantly reduce the difficulty. These are permitted only if unpatched (submissions made before a patch will not be retroactively disqualified)."
+        ]
+      },
+      {
+        "name": "Type 3: Strictly Prohibited",
+        "severity": 6,
+        "content": [
+          "Skips involving secret routes or bypassing major challenges."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Recommended recording software",
+    "severity": 3,
+    "content": [
+      {
+        "name": "iOS:",
+        "severity": 6,
+        "content": [
+          "Built-in iOS screen recording",
+          "Record It!"
+        ]
+      },
+      {
+        "name": "Android:",
+        "severity": 6,
+        "content": [
+          "Built-in Android screen recording",
+          "DU Recorder",
+          "Mobizen",
+          "XRecorder",
+          "AZ Screen Recorder",
+          "OpenRecorder"
+        ]
+      }
+    ]
+  }
+]
