@@ -1,5 +1,5 @@
 {
-    "id": "620916",
+    "id": 620916,
     "name": "Sharpest",
     "author": "t15by",
     "creators": [
@@ -7,7 +7,7 @@
     ],
     "verifier": "Retry_plays",
     "verification": "https://youtu.be/UdLqQxzxWag",
-    "percentToQualify": "50",
+    "percentToQualify": 50,
     "records": [
         {
             "user": "ramanoo2",
@@ -38,6 +38,12 @@
             "link": "https://youtu.be/CjrZsBjPOI4?si=FDaoSAsfkZ9QtaDX",
             "percent": 100,
             "hz": 60
+        },
+        {
+            "user": "Fernando362721",
+            "link": "https://youtu.be/nZFd4ikeMi4",
+            "percent": 100,
+            "hz": 120
         }
     ]
 }

@@ -7,7 +7,7 @@
     ],
     "verifier": "Mob_v0rtex",
     "verification": "https://www.youtube.com/watch?v=ebcyVCrLwvc",
-    "percentToQualify": "60",
+    "percentToQualify": 60,
     "records": [
         {
             "user": "ramanoo2",
@@ -32,6 +32,12 @@
             "link": "https://youtu.be/cRJ921b3l28",
             "percent": 100,
             "hz": 60
+        },
+        {
+            "user": "Fernando362721",
+            "link": "https://youtu.be/GAHNls1r4Ik",
+            "percent": 100,
+            "hz": 120
         }
     ]
 }
