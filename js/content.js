@@ -46,6 +46,17 @@ export async function fetchEditors() {
     }
 }
 
+export async function fetchPlayers() {
+    try {
+        const usersResult = await fetch(`${dir}/_players.json`); 
+        const users = await usersResult.json();
+        return users;
+    } catch {
+        console.warn("Failed to load players.");
+        return {};
+    }
+}
+
 export async function fetchRules() {
     try {
         const rulesResults = await fetch(`${dir}/_rules.json`);

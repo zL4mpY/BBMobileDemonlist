@@ -84,6 +84,23 @@
 .page-list .level-container .level .records .hz {
     padding-block: 1rem;
 }
+.page-list .level-container .level .records .user .user-link, .user-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Расстояние между флагом и ником */
+    text-decoration: none; /* Убираем подчеркивание у ссылки, если оно мешает */
+}
+.page-list .level-container .level .records .user .user-link:hover {
+    text-decoration: underline; /* Возвращаем подчеркивание при наведении на ссылку */
+}
+.page-list .level-container .level .records .user .flag-icon {
+    width: 20px;
+    height: auto;
+    border-radius: 3px;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
 .page-list .level-container .level .records .user {
     width: 100%;
 }

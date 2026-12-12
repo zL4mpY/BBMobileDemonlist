@@ -1,5 +1,6 @@
 :root {
     --color-background: white;
+    --color-semitransparent: rgb(187, 187, 187);
     --color-on-background: black;
     --color-background-hover: #eee;
     --color-on-background-hover: black;
@@ -13,6 +14,7 @@ main.dark,
 header.dark {
     color-scheme: dark;
     --color-background: #1c1b1f;
+    --color-semitransparent: rgb(187, 187, 187);
     --color-on-background: white;
     --color-background-hover: #27262c;
     --color-on-background-hover: white;

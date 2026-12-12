@@ -8,42 +8,5 @@
     "verifier": "SpiritGameStudioZero",
     "verification": "https://www.youtube.com/watch?v=LTO4XowJgV8",
     "percentToQualify": 65,
-    "records": [
-        {
-            "user": "ramanoo2",
-            "link": "https://youtu.be/sJkJDpRCApQ?si=ai9GegI3ApBg_sPu",
-            "percent": 100,
-            "hz": 60
-        },
-        {
-            "user": "Erik_01216",
-            "link": "https://youtu.be/Vt-m9HcCcWU?si=p5oae61VrUTsFBx6",
-            "percent": 100,
-            "hz": 60
-        },
-        {
-            "user": "ObjectiveSplat",
-            "link": "https://youtu.be/XDWUlNCOC4M?si=dVdY2m4UZ1xzxJsC",
-            "percent": 100,
-            "hz": 120
-        },
-        {
-            "user": "lozrbx",
-            "link": "https://www.youtube.com/watch?v=ZDg-9irYdeo",
-            "percent": 100,
-            "hz": 120
-        },
-        {
-            "user": "Tigero27",
-            "link": "https://youtu.be/xatlw0SAhL4?si=8dVhQBGjeDIWNOgk",
-            "percent": 100,
-            "hz": 60
-        },
-        {
-            "user": "Aqilhensem_128",
-            "link": "https://youtu.be/_2w4gBm2cY8?si=kiJD8MiF2cdabyNv",
-            "percent": 100,
-            "hz": 60
-        }
-    ]
+    "records": []
 }

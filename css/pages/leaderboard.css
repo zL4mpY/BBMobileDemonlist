@@ -46,6 +46,27 @@
 .page-leaderboard .board .user {
     width: 100%;
 }
+.page-leaderboard .board .user .user-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.flag-icon, .flag-icon-large {
+    height: auto;
+    object-fit: cover;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.flag-icon {
+    width: 24px;
+    border-radius: 4px;
+}
+.flag-icon-large {
+    width: 60px;
+    border-radius: 8px;
+}
 .page-leaderboard .board .user button {
     background-color: var(--color-background);
     color: var(--color-on-background);
@@ -71,6 +92,16 @@
     gap: 2rem;
     padding-right: 2rem;
 }
+.page-leaderboard .player .player-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.page-leaderboard .player .player-title .username {
+    color: var(--color-semitransparent);
+    letter-spacing: normal;
+}
 .page-leaderboard .player .table {
     table-layout: fixed;
 }
@@ -90,4 +121,28 @@
 }
 .page-leaderboard .player .table a:hover {
     text-decoration: underline;
+}
+
+.page-leaderboard .board-container .search-bar {
+    margin-bottom: 1rem;
+    width: 100%;
+    position: relative;
+    z-index: 1; 
+}
+
+.page-leaderboard .board-container .search-bar input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-border, #ccc);
+    border-radius: 0.5rem;
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.page-leaderboard .board-container .search-bar input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 4px var(--color-primary);
 }

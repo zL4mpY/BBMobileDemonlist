@@ -1,7 +1,7 @@
 import { store } from "../main.js";
 import { embed } from "../util.js";
 import { score } from "../score.js";
-import { fetchEditors, fetchList, fetchRules } from "../content.js";
+import { fetchEditors, fetchList, fetchRules, fetchPlayers } from "../content.js";
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
@@ -66,9 +66,34 @@ export default {
                                 <p>{{ record.percent }}%</p>
                             </td>
                             <td class="user">
+                                <template v-for="userInfo in [getUserData(record.user)]">
+                                    
+                                    <a v-if="record.link != 'none'" :href="record.link" target="_blank" class="type-label-lg user-link">
+                                        <img v-if="userInfo.country" 
+                                            :src="getFlagUrl(userInfo.country)" 
+                                            :alt="userInfo.country + ' flag'" 
+                                            class="flag-icon" 
+                                            loading="lazy">
+                                        {{ userInfo.name }}
+                                    </a>
+                                    
+                                    <p v-else class="type-label-lg user-text">
+                                        <img v-if="userInfo.country" 
+                                            :src="getFlagUrl(userInfo.country)" 
+                                            :alt="userInfo.country + ' flag'" 
+                                            class="flag-icon" 
+                                            loading="lazy">
+                                        {{ userInfo.name }}
+                                    </p>
+                                    
+                                </template>
+                            </td>
+
+                            <!-- <td class="user">
                                 <a v-if="record.link != 'none'" :href="record.link" target="_blank" class="type-label-lg">{{ record.user }}</a>
                                 <p v-else class="type-label-lg">{{ record.user }}</p>
-                            </td>
+                            </td> -->
+
                             <td class="mobile">
                                 <img v-if="record.mobile" :src="\`/assets/phone-landscape\${store.dark ? '-dark' : ''}.svg\`" alt="Mobile">
                             </td>
@@ -121,6 +146,8 @@ export default {
     data: () => ({
         list: [],
         editors: [],
+        rules: [],
+        players: {},
         loading: true,
         selected: 0,
         errors: [],
@@ -160,6 +187,7 @@ export default {
         this.list = await fetchList();
         this.editors = await fetchEditors();
         this.rules = await fetchRules();
+        this.players = await fetchPlayers();
 
         // Error handling
         if (!this.list) {
@@ -204,7 +232,33 @@ export default {
                 let element = document.getElementById(elementId)
                 document.getElementById("list-container").scrollTop = element.offsetTop
             }, 100);
+        },
+        getUserData(username) {
+            if (!username) return { name: "Unknown", country: null };
 
+            if (this.players[username]) {
+                return {
+                    name: this.players[username].nickname || username,
+                    country: this.players[username].country || null
+                };
+            }
+
+            const lowerUser = username.toLowerCase();
+            const matchedKey = Object.keys(this.players).find(k => k.toLowerCase() === lowerUser);
+            
+            if (matchedKey) {
+                return {
+                    name: this.players[matchedKey].nickname || username,
+                    country: this.players[matchedKey].country || null
+                };
+            }
+
+            return { name: username, country: null };
+        },
+        getFlagUrl(countryCode) {
+            if (!countryCode) return "";
+            
+            return `https://flagcdn.com/w40/${countryCode.toLowerCase()}.png`;
         }
     },
 };
