@@ -219,7 +219,7 @@ export default {
         getFlagUrl(countryCode) {
             if (!countryCode) return "";
             
-            return `https://flagcdn.com/w40/${countryCode.toLowerCase()}.png`;
+            return `https://flagcdn.com/w80/${countryCode.toLowerCase()}.png`;
         }
     },
 };
