@@ -8,6 +8,8 @@
     --color-on-primary: white;
     --color-error: #de0000;
     --color-on-error: white;
+    --color-border: rgba(0, 0, 0, 0.2);
+    --color-backdrop: rgba(0, 0, 0, 0.6);
 }
 
 main.dark,
@@ -23,17 +25,21 @@ header.dark {
     --color-on-primary: white;
     --color-error: #de0000;
     --color-on-error: white;
+    --color-border: rgba(255, 255, 255, 0.22);
+    --color-backdrop: rgba(0, 0, 0, 0.72);
 }
 
 html,
 body {
     height: 100%;
+    height: 100dvh;
 }
 
 body {
     display: flex;
     flex-direction: column;
     margin: 0;
+    overflow-x: hidden;
 }
 
 header,
@@ -50,17 +56,18 @@ main {
 
 header {
     display: flex;
-    padding-inline: calc(25vw - 10rem);
+    padding-inline: calc(2vw - 1rem);
+    width: 100%;
     height: 4rem;
     background-color: var(--color-primary);
     color: var(--color-on-primary);
 }
-@media screen and (min-width: 1366px) {
+/* @media screen and (min-width: 1366px) {
     header {
         display: grid;
         padding-inline: 0;
     }
-}
+} */
 header .logo {
     justify-self: end;
     align-self: center;
@@ -102,4 +109,52 @@ input[type="checkbox"] {
     width: 1.25rem;
     cursor: pointer;
     margin: 0;
+}
+
+@media screen and (max-width: 1023px) {
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 0.5rem;
+        row-gap: 0.35rem;
+        height: auto;
+        padding: 0.5rem 0.75rem 0;
+    }
+
+    header .logo {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        min-width: 0;
+    }
+
+    header .logo h2 {
+        font-size: 16px;
+        line-height: 20px;
+        padding: 0.25rem 0;
+        letter-spacing: -0.3px;
+    }
+
+    header .logo h2::before,
+    header .logo h2::after {
+        display: none;
+    }
+
+    main {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    .spinner {
+        grid-column: 1;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    header .logo h2 {
+        font-size: 14px;
+        line-height: 18px;
+    }
 }

@@ -58,8 +58,22 @@
     grid-auto-rows: max-content;
     gap: 1rem;
 }
+.page-list .level-container .level .video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-top: 56.25%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
 .page-list .level-container .level .video {
-    aspect-ratio: 16/9;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
 }
 .page-list .level-container .level .stats {
     display: flex;
@@ -96,6 +110,7 @@
 .page-list .level-container .level .records .user .flag-icon {
     width: 20px;
     height: auto;
+    flex-shrink: 0;
     border-radius: 3px;
     object-fit: cover;
     vertical-align: middle;
@@ -145,6 +160,14 @@
     text-decoration: underline;
 }
 
+.page-list .list-container .list-controls {
+    width: 100%;
+}
+
+.page-list .list-container .meta-trigger-btn {
+    display: none;
+}
+
 .page-list .list-container .search-bar {
     margin-bottom: 1rem;
     width: 100%;
@@ -184,4 +207,156 @@
     font-weight: 500;
     background-color: var(--color-primary);
     color: var(--color-on-primary);
+}
+
+@media screen and (max-width: 1023px) {
+    .page-list .list-container {
+        width: 100%;
+        padding: 1rem 0.75rem 2rem;
+        justify-items: stretch;
+    }
+
+    .page-list .list-container .list-controls {
+        display: flex;
+        align-items: stretch;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .page-list .list-container .list-controls .search-bar {
+        flex: 1;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+    .page-list .list-container .list-controls .search-bar input {
+        padding: 0.7rem 0.85rem;
+        height: 100%;
+    }
+
+    .page-list .list-container .meta-trigger-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        flex-shrink: 0;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.7rem 0.9rem;
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 1px 0.35rem 0 rgba(0, 0, 102, 0.35);
+    }
+
+    .page-list .list-container .meta-trigger-btn .type-label-md::before,
+    .page-list .list-container .meta-trigger-btn .type-label-md::after {
+        display: none;
+    }
+
+    .page-list .list-container .meta-trigger-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.2rem;
+        height: 1.2rem;
+        padding-inline: 0.3rem;
+        border-radius: 999px;
+        background-color: var(--color-error);
+        color: var(--color-on-error);
+        font-family: "Lexend Deca", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .page-list .list {
+        width: 100%;
+    }
+
+    .page-list .list .rank {
+        padding-right: 0.75rem;
+        white-space: nowrap;
+        width: 1%;
+    }
+
+    .page-list .list .level button {
+        width: 100%;
+        padding: 0.85rem 0.9rem;
+    }
+
+    .page-list .list-container .button {
+        width: calc(100% - 2rem);
+    }
+
+    .page-list .level-container .level {
+        padding: 1.25rem 1rem 1.75rem;
+        gap: 1.25rem;
+        max-width: none;
+        width: 100%;
+    }
+
+    .page-list .level-container .level h1 {
+        overflow-wrap: anywhere;
+    }
+
+    .page-list .level-container .level .level-authors {
+        gap: 0.65rem 0.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .page-list .level-container .level .stats {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .page-list .level-container .level .stats li {
+        gap: 0.5rem;
+    }
+
+    .page-list .level-container .level .records {
+        width: 100%;
+        table-layout: auto;
+    }
+
+    .page-list .level-container .level .records tr td:not(:last-child) {
+        padding-right: 0.6rem;
+    }
+
+    .page-list .level-container .level .records .percent,
+    .page-list .level-container .level .records .user,
+    .page-list .level-container .level .records .hz {
+        padding-block: 0.65rem;
+    }
+
+    .page-list .level-container .level .records .percent,
+    .page-list .level-container .level .records .mobile,
+    .page-list .level-container .level .records .hz {
+        white-space: nowrap;
+    }
+
+    .page-list .level-container .level .records .user {
+        overflow-wrap: anywhere;
+    }
+
+    .page-list .meta-container .meta {
+        padding: 1.25rem 1rem 1.75rem;
+        gap: 1.15rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .page-list .list-container .list-controls {
+        flex-wrap: wrap;
+    }
+
+    .page-list .list-container .list-controls .search-bar {
+        flex: 1 1 100%;
+    }
+
+    .page-list .list-container .meta-trigger-btn {
+        width: 100%;
+    }
 }

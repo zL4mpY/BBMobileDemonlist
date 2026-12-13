@@ -1,3 +1,4 @@
+import { store } from '../main.js';
 import { fetchLeaderboard, fetchPlayers } from '../content.js';
 import { localize } from '../util.js';
 
@@ -9,11 +10,14 @@ export default {
     },
     data: () => ({
         leaderboard: [],
-        players: [],
+        players: {},
         loading: true,
         searchQuery: "",
         selected: 0,
+        playerPopupOpen: false,
+        hasSelectedOnMobile: false,
         err: [],
+        store,
     }),
     template: `
         <main v-if="loading">
@@ -26,37 +30,20 @@ export default {
                         Leaderboard may be incorrect, as the following levels could not be loaded: {{ err.join(', ') }}
                     </p>
                 </div>
-                <!-- <div class="board-container">
-                    <table class="board">
-                        <tr v-for="(ientry, i) in leaderboard">
-                            <td class="rank">
-                                <p class="type-label-lg">#{{ i + 1 }}</p>
-                            </td>
-                            <td class="total">
-                                <p class="type-label-lg">{{ localize(ientry.total) }}</p>
-                            </td>
-                            <td class="user" :class="{ 'active': selected == i }">
-                                <button @click="selected = i">
-                                    <span class="type-label-lg">{{ ientry.user }}</span>
-                                </button>
-                            </td>
-                        </tr>
-                    </table>
-                </div> -->
                 <div class="board-container">
                     <div class="search-bar">
                         <input id="search-bar" type="text" v-model="searchQuery" placeholder="Search players..." />
                     </div>
-                    <table class="board">
-                        <tr v-for="(ientry, i) in filteredLeaderboard" :key="i">
+                    <table class="board" v-if="filteredLeaderboard.length">
+                        <tr v-for="ientry in filteredLeaderboard" :key="ientry.user">
                             <td class="rank">
-                                <p class="type-label-lg">#{{ i + 1 }}</p>
+                                <p class="type-label-lg">#{{ getPlayerIndex(ientry) + 1 }}</p>
                             </td>
                             <td class="total">
                                 <p class="type-label-lg">{{ localize(ientry.total) }}</p>
                             </td>
-                            <td class="user" :class="{ 'active': selected == i }">
-                                <button @click="selected = i" class="user-btn">
+                            <td class="user" :class="{ 'active': isPlayerActive(ientry) }">
+                                <button @click="selectPlayer(ientry)" class="user-btn">
                                     <template v-for="uInfo in [getUserData(ientry.user)]">
                                         <img v-if="uInfo.country" 
                                             :src="getFlagUrl(uInfo.country)" 
@@ -69,109 +56,84 @@ export default {
                             </td>
                         </tr>
                     </table>
+                    <p v-if="filteredLeaderboard.length === 0">No players match your search.</p>
                 </div>
-                <div class="player-container" v-if="entry">
-                <div class="player">
-                    <h1 class="player-title">
-                        #{{ selected + 1 }} 
-                        <template v-for="uInfo in [getUserData(entry.user)]">
-                            <img v-if="uInfo.country" 
-                                :src="getFlagUrl(uInfo.country)" 
-                                :alt="uInfo.country + ' flag'" 
-                                class="flag-icon-large" 
-                                loading="lazy">
-                            {{ uInfo.name }}
-                            <p class="username">@{{ entry.user }}</p>
-                        </template>
-                    </h1>
-                    
-                    <h3>{{ localize(entry.total) }} points</h3>
-                    
-                    <h2 v-if="entry.verified.length > 0">Verified ({{ entry.verified.length }})</h2>
-                    <table class="table">
-                        <tr v-for="(score, idx) in entry.verified" :key="'v-'+idx">
-                            <td class="rank"><p>#{{ score.rank }}</p></td>
-                            <td class="level">
-                                <a class="type-label-lg" target="_blank" :href="score.link">{{ score.level }}</a>
-                            </td>
-                            <td class="score"><p>+{{ localize(score.score) }}</p></td>
-                        </tr>
-                    </table>
+                <div
+                    class="player-container"
+                    :class="{ 'mobile-popup-overlay': isPlayerPopupOpen }"
+                    v-if="entry && (!store.isMobile || isPlayerPopupOpen)"
+                    @click.self="closePopup"
+                >
+                    <div
+                        class="popup-card"
+                        :role="isPlayerPopupOpen ? 'dialog' : undefined"
+                        :aria-modal="isPlayerPopupOpen ? 'true' : undefined"
+                        :aria-label="isPlayerPopupOpen ? getUserData(entry.user).name : undefined"
+                    >
+                        <div class="popup-header">
+                            <span class="type-title-sm popup-title">
+                                #{{ selected + 1 }} — {{ getUserData(entry.user).name }}
+                            </span>
+                            <button type="button" class="popup-close" @click="closePopup" aria-label="Close player info">&times;</button>
+                        </div>
+                        <div class="player popup-body">
+                            <h1 class="player-title">
+                                #{{ selected + 1 }} 
+                                <template v-for="uInfo in [getUserData(entry.user)]">
+                                    <img v-if="uInfo.country" 
+                                        :src="getFlagUrl(uInfo.country)" 
+                                        :alt="uInfo.country + ' flag'" 
+                                        class="flag-icon-large" 
+                                        loading="lazy">
+                                    {{ uInfo.name }}
+                                    <p class="username">@{{ entry.user }}</p>
+                                </template>
+                            </h1>
+                            
+                            <h3>{{ localize(entry.total) }} points</h3>
+                            
+                            <h2 v-if="entry.verified.length > 0">Verified ({{ entry.verified.length }})</h2>
+                            <table class="table" v-if="entry.verified.length > 0">
+                                <tr v-for="(score, idx) in entry.verified" :key="'v-'+idx">
+                                    <td class="rank"><p>#{{ score.rank }}</p></td>
+                                    <td class="level">
+                                        <a class="type-label-lg" target="_blank" :href="score.link">{{ score.level }}</a>
+                                    </td>
+                                    <td class="score"><p>+{{ localize(score.score) }}</p></td>
+                                </tr>
+                            </table>
 
-                    <h2 v-if="entry.completed.length > 0">Completed ({{ entry.completed.length }})</h2>
-                    <table class="table">
-                        <tr v-for="(score, idx) in entry.completed" :key="'c-'+idx">
-                            <td class="rank"><p>#{{ score.rank }}</p></td>
-                            <td class="level">
-                                <a class="type-label-lg" target="_blank" :href="score.link">{{ score.level }}</a>
-                            </td>
-                            <td class="score"><p>+{{ localize(score.score) }}</p></td>
-                        </tr>
-                    </table>
+                            <h2 v-if="entry.completed.length > 0">Completed ({{ entry.completed.length }})</h2>
+                            <table class="table" v-if="entry.completed.length > 0">
+                                <tr v-for="(score, idx) in entry.completed" :key="'c-'+idx">
+                                    <td class="rank"><p>#{{ score.rank }}</p></td>
+                                    <td class="level">
+                                        <a class="type-label-lg" target="_blank" :href="score.link">{{ score.level }}</a>
+                                    </td>
+                                    <td class="score"><p>+{{ localize(score.score) }}</p></td>
+                                </tr>
+                            </table>
 
-                    <h2 v-if="entry.progressed.length > 0">Progressed ({{ entry.progressed.length }})</h2>
-                    <table class="table">
-                        <tr v-for="(score, idx) in entry.progressed" :key="'p-'+idx">
-                            <td class="rank"><p>#{{ score.rank }}</p></td>
-                            <td class="level">
-                                <a class="type-label-lg" target="_blank" :href="score.link">{{ score.percent }}% {{ score.level }}</a>
-                            </td>
-                            <td class="score"><p>+{{ localize(score.score) }}</p></td>
-                        </tr>
-                    </table>
-                </div>
-                <!-- <div class="player-container">
-                    <div class="player">
-                        <h1>#{{ selected + 1 }} {{ entry.user }}</h1>
-                        <h3>{{ entry.total }}</h3>
-                        <h2 v-if="entry.verified.length > 0">Verified ({{ entry.verified.length}})</h2>
-                        <table class="table">
-                            <tr v-for="score in entry.verified">
-                                <td class="rank">
-                                    <p>#{{ score.rank }}</p>
-                                </td>
-                                <td class="level">
-                                    <a class="type-label-lg" target="_blank" :href="score.link">{{ score.level }}</a>
-                                </td>
-                                <td class="score">
-                                    <p>+{{ localize(score.score) }}</p>
-                                </td>
-                            </tr>
-                        </table>
-                        <h2 v-if="entry.completed.length > 0">Completed ({{ entry.completed.length }})</h2>
-                        <table class="table">
-                            <tr v-for="score in entry.completed">
-                                <td class="rank">
-                                    <p>#{{ score.rank }}</p>
-                                </td>
-                                <td class="level">
-                                    <a class="type-label-lg" target="_blank" :href="score.link">{{ score.level }}</a>
-                                </td>
-                                <td class="score">
-                                    <p>+{{ localize(score.score) }}</p>
-                                </td>
-                            </tr>
-                        </table>
-                        <h2 v-if="entry.progressed.length > 0">Progressed ({{entry.progressed.length}})</h2>
-                        <table class="table">
-                            <tr v-for="score in entry.progressed">
-                                <td class="rank">
-                                    <p>#{{ score.rank }}</p>
-                                </td>
-                                <td class="level">
-                                    <a class="type-label-lg" target="_blank" :href="score.link">{{ score.percent }}% {{ score.level }}</a>
-                                </td>
-                                <td class="score">
-                                    <p>+{{ localize(score.score) }}</p>
-                                </td>
-                            </tr>
-                        </table>
+                            <h2 v-if="entry.progressed.length > 0">Progressed ({{ entry.progressed.length }})</h2>
+                            <table class="table" v-if="entry.progressed.length > 0">
+                                <tr v-for="(score, idx) in entry.progressed" :key="'p-'+idx">
+                                    <td class="rank"><p>#{{ score.rank }}</p></td>
+                                    <td class="level">
+                                        <a class="type-label-lg" target="_blank" :href="score.link">{{ score.percent }}% {{ score.level }}</a>
+                                    </td>
+                                    <td class="score"><p>+{{ localize(score.score) }}</p></td>
+                                </tr>
+                            </table>
+                        </div>
                     </div>
-                </div> -->
+                </div>
             </div>
         </main>
     `,
     computed: {
+        isPlayerPopupOpen() {
+            return this.store.isMobile && this.playerPopupOpen && Boolean(this.entry);
+        },
         entry() {
             return this.leaderboard[this.selected];
         },
@@ -183,17 +145,52 @@ export default {
             })
         },
     },
+    watch: {
+        'store.isMobile'(isMobile) {
+            if (!isMobile) {
+                this.playerPopupOpen = false;
+            }
+        },
+    },
     async mounted() {
+        window.addEventListener('keydown', this.handleKeydown);
         const [leaderboard, err] = await fetchLeaderboard();
         const players = await fetchPlayers();
         this.leaderboard = leaderboard;
-        this.players = players
+        this.players = players;
         this.err = err;
         // Hide loading spinner
         this.loading = false;
     },
+    beforeUnmount() {
+        window.removeEventListener('keydown', this.handleKeydown);
+    },
     methods: {
         localize,
+        handleKeydown(event) {
+            if (event.key === 'Escape' && this.playerPopupOpen) {
+                this.closePopup();
+            }
+        },
+        getPlayerIndex(entry) {
+            return this.leaderboard.indexOf(entry);
+        },
+        isPlayerActive(entry) {
+            if (this.store.isMobile && !this.hasSelectedOnMobile) return false;
+            return this.selected === this.getPlayerIndex(entry);
+        },
+        selectPlayer(entry) {
+            const index = this.getPlayerIndex(entry);
+            if (index === -1) return;
+            this.selected = index;
+            if (this.store.isMobile) {
+                this.hasSelectedOnMobile = true;
+                this.playerPopupOpen = true;
+            }
+        },
+        closePopup() {
+            this.playerPopupOpen = false;
+        },
         getUserData(username) {
             if (!username) return { name: "Unknown", country: null };
 

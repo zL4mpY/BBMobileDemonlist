@@ -241,7 +241,15 @@ export default {
                 return;
             }
 
-            this.fileInput.showPicker();
+            if (this.fileInput.showPicker) {
+                try {
+                    this.fileInput.showPicker();
+                } catch {
+                    this.fileInput.click();
+                }
+            } else {
+                this.fileInput.click();
+            }
         },
         async onImportUpload() {
             if (this.fileInput.files.length === 0) return;

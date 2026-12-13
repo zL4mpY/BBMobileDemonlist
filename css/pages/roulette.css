@@ -129,3 +129,83 @@
         align-self: stretch;
     }
 }
+
+@media screen and (max-width: 1023px) {
+    .page-roulette {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .page-roulette > div,
+    .page-roulette .levels-container {
+        overflow-y: visible;
+    }
+
+    .page-roulette .sidebar {
+        padding: 1.25rem 1rem;
+        gap: 1.25rem;
+        flex-shrink: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .page-roulette .sidebar form {
+        width: 100%;
+    }
+
+    .page-roulette .sidebar .save .btns {
+        flex-wrap: wrap;
+    }
+
+    .page-roulette .levels-container {
+        grid-row: auto;
+        grid-column: auto;
+        padding: 0 1rem 2rem;
+        flex: 1;
+    }
+
+    .page-roulette .levels {
+        padding-block: 1.25rem;
+        gap: 1.25rem;
+    }
+
+    .page-roulette .toasts-container {
+        position: fixed;
+        bottom: 1rem;
+        left: 1rem;
+        right: 1rem;
+        z-index: 1100;
+        margin: 0;
+        pointer-events: none;
+        overflow: visible;
+    }
+
+    .page-roulette .toasts {
+        gap: 0.75rem;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .page-roulette .levels .level {
+        grid-template-columns: 1fr;
+    }
+
+    .page-roulette .levels .level .video {
+        aspect-ratio: 16 / 9;
+    }
+
+    .page-roulette .levels .level .actions {
+        grid-column: 1;
+        flex-wrap: wrap;
+    }
+
+    .page-roulette .levels .level .actions input[type="number"] {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .page-roulette .levels .level .actions .btn {
+        flex: 1;
+    }
+}

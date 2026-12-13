@@ -56,6 +56,7 @@
 }
 .flag-icon, .flag-icon-large {
     height: auto;
+    flex-shrink: 0;
     object-fit: cover;
     box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
@@ -145,4 +146,96 @@
     outline: none;
     border-color: var(--color-primary);
     box-shadow: 0 0 4px var(--color-primary);
+}
+
+@media screen and (max-width: 1023px) {
+    .page-leaderboard {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+        width: 100%;
+    }
+
+    .page-leaderboard .error-container {
+        grid-column: 1;
+    }
+
+    .page-leaderboard .board-container {
+        grid-column: 1;
+        padding: 1rem 0.75rem 2rem;
+        width: 100%;
+    }
+
+    .page-leaderboard .board-container .search-bar input {
+        padding: 0.7rem 0.85rem;
+    }
+
+    .page-leaderboard .board {
+        display: table;
+        width: 100%;
+    }
+
+    .page-leaderboard .board .rank {
+        padding: 0.75rem 0.45rem 0.75rem 0;
+        white-space: nowrap;
+        width: 1%;
+    }
+
+    .page-leaderboard .board .total {
+        padding: 0.75rem 0.5rem;
+        white-space: nowrap;
+        width: 1%;
+    }
+
+    .page-leaderboard .board .user button {
+        padding: 0.75rem 0.75rem;
+        width: 100%;
+    }
+
+    .page-leaderboard .board .user .user-btn {
+        gap: 6px;
+    }
+
+    .page-leaderboard .player {
+        padding: 1.25rem 1rem 1.75rem;
+        gap: 1.25rem;
+    }
+
+    .page-leaderboard .player .player-title {
+        gap: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .page-leaderboard .player .player-title::before,
+    .page-leaderboard .player .player-title::after {
+        display: none;
+    }
+
+    .flag-icon-large {
+        width: 38px;
+        border-radius: 6px;
+    }
+
+    .page-leaderboard .player .table {
+        width: 100%;
+        table-layout: auto;
+    }
+
+    .page-leaderboard .player .table tr td:not(:last-child) {
+        padding-right: 0.75rem;
+    }
+
+    .page-leaderboard .player .table p,
+    .page-leaderboard .player .table a {
+        padding-block: 0.65rem;
+    }
+
+    .page-leaderboard .player .table .rank,
+    .page-leaderboard .player .table .score {
+        white-space: nowrap;
+    }
+
+    .page-leaderboard .player .table .level {
+        width: 100%;
+        overflow-wrap: anywhere;
+    }
 }

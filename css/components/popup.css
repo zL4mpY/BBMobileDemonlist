@@ -1,0 +1,115 @@
+.popup-header {
+    display: none;
+}
+
+.popup-card {
+    display: contents;
+}
+
+@media screen and (max-width: 1023px) {
+    .mobile-popup-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background-color: var(--color-backdrop);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem !important;
+        overflow: hidden !important;
+        animation: popupFadeIn 150ms ease;
+    }
+
+    .mobile-popup-overlay .popup-card {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 42rem;
+        max-height: calc(100vh - 1.5rem);
+        max-height: calc(100dvh - 1.5rem);
+        background-color: var(--color-background);
+        color: var(--color-on-background);
+        border-radius: 0.75rem;
+        border: 1px solid var(--color-border);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        overflow: hidden;
+        animation: popupFadeIn 150ms ease;
+    }
+
+    .mobile-popup-overlay .popup-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        background-color: var(--color-background);
+        border-bottom: 1px solid var(--color-border);
+        flex-shrink: 0;
+    }
+
+    .mobile-popup-overlay .popup-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+	text-transform: none;
+        min-width: 0;
+    }
+
+    .mobile-popup-overlay .popup-title::before,
+    .mobile-popup-overlay .popup-title::after {
+        display: none;
+    }
+
+    .mobile-popup-overlay .popup-close {
+        flex-shrink: 0;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: none;
+        border-radius: 0.5rem;
+        background-color: var(--color-background-hover);
+        color: var(--color-on-background);
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 100ms ease, transform 100ms ease, opacity 100ms ease;
+    }
+
+    .mobile-popup-overlay .popup-close:hover {
+        opacity: 0.85;
+    }
+
+    .mobile-popup-overlay .popup-close:active {
+        transform: scale(0.95);
+    }
+
+    .mobile-popup-overlay .popup-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    .mobile-popup-overlay .popup-body > * {
+        flex-shrink: 0;
+    }
+}
+
+@keyframes popupFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-popup-overlay,
+    .mobile-popup-overlay .popup-card {
+        animation: none;
+    }
+}

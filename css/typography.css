@@ -227,3 +227,68 @@ p::after,
     margin-top: -0.4416666667em;
     display: table;
 }
+
+@media screen and (max-width: 1023px) {
+    h1,
+    .type-h1,
+    .type-headline-lg {
+        font-size: 28px;
+        line-height: 34px;
+        letter-spacing: -0.5px;
+    }
+
+    h2,
+    .type-h2,
+    .type-headline-md {
+        font-size: 20px;
+        line-height: 28px;
+        letter-spacing: -0.5px;
+    }
+
+    h3,
+    .type-h3,
+    .type-headline-sm {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    h4,
+    .type-h4,
+    .type-title-lg {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    h5,
+    .type-h5,
+    .type-title-md {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    h6,
+    dt,
+    .type-h6,
+    .type-title-sm {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    label,
+    .type-label-lg {
+        font-size: 15px;
+        line-height: 20px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        font-size: 16px;
+        line-height: 20px;
+    }
+
+    p,
+    .type-body {
+        font-size: 15px;
+        line-height: 24px;
+    }
+}
