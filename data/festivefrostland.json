@@ -7,7 +7,7 @@
     ],
     "verifier": "GhaztGD",
     "verification": "https://www.youtube.com/watch?v=Js4UAkNFjBE",
-    "percentToQualify": "50",
+    "percentToQualify": 50,
     "records": [
         {
             "user": "ObjectiveSplat",
@@ -24,6 +24,12 @@
         {
             "user": "Aliqabalasad2305",
             "link": "https://youtu.be/1L7ITMj_QdM",
+            "percent": 100,
+            "hz": 60
+        },
+        {
+            "user": "Nalik_1234",
+            "link": "https://www.youtube.com/watch?v=N_lw89u4hpc",
             "percent": 100,
             "hz": 60
         },
