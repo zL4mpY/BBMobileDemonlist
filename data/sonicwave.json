@@ -1,5 +1,5 @@
 {
-    "id": "88594",
+    "id": 88594,
     "name": "Sonic Wave",
     "author": "33Root",
     "creators": [
@@ -7,7 +7,7 @@
     ],
     "verifier": "33Root",
     "verification": "https://youtu.be/VUUrR44nwdA",
-    "percentToQualify": "48",
+    "percentToQualify": 48,
     "records": [
         {
             "user": "kostasfilippos2",
@@ -156,6 +156,12 @@
         {
             "user": "y3nl13_crk2",
             "link": "https://youtu.be/vMiihq4Yl6Y?si=z_NDWGnJHkkRuSlr",
+            "percent": 100,
+            "hz": 60
+        },
+        {
+            "user": "hsusvahaussbav",
+            "link": "https://www.youtube.com/watch?v=4F740BP0ebI",
             "percent": 100,
             "hz": 60
         }
