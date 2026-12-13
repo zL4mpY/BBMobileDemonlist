@@ -33,7 +33,7 @@ export default {
                         @click="openMetaPopup"
                         aria-label="Open rules and list editors"
                     >
-                        <span class="type-label-md">Rules &amp; Editors</span>
+                        <span class="type-label-md">List Info</span>
                         <span v-if="errors.length > 0" class="meta-trigger-badge">{{ errors.length }}</span>
                     </button>
                 </div>
