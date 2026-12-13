@@ -31,7 +31,7 @@ export default {
                         type="button"
                         class="meta-trigger-btn"
                         @click="openMetaPopup"
-                        aria-label="Open rules and list editors"
+                        aria-label="Open list information"
                     >
                         <span class="type-label-md">List Info</span>
                         <span v-if="errors.length > 0" class="meta-trigger-badge">{{ errors.length }}</span>
@@ -151,10 +151,10 @@ export default {
                     class="popup-card"
                     :role="isMetaPopupOpen ? 'dialog' : undefined"
                     :aria-modal="isMetaPopupOpen ? 'true' : undefined"
-                    :aria-label="isMetaPopupOpen ? 'Rules and List Editors' : undefined"
+                    :aria-label="isMetaPopupOpen ? 'List Info' : undefined"
                 >
                     <div class="popup-header">
-                        <span class="type-title-sm popup-title">Rules &amp; Editors</span>
+                        <span class="type-title-sm popup-title">List Information</span>
                         <button type="button" class="popup-close" @click="closePopup" aria-label="Close rules and editors">&times;</button>
                     </div>
                     <div class="meta popup-body">
