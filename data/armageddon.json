@@ -1,5 +1,5 @@
 {
-    "id": "1289926",
+    "id": 1289926,
     "name": "Armageddon",
     "author": "MatHiasXD740",
     "creators": [
@@ -7,7 +7,7 @@
     ],
     "verifier": "TCCGrand",
     "verification": "https://youtu.be/u3n0pUubYIs",
-    "percentToQualify": "55",
+    "percentToQualify": 55,
     "records": [
         {
             "user": "Fernando362721",
@@ -22,16 +22,16 @@
             "hz": 60
         },
         {
-            "user": "ramanoo2",
-            "link": "https://youtu.be/k3fleRwqmR0?si=AP0IXd6o8LCYECRt",
-            "percent": 100,
-            "hz": 60
-        },
-        {
             "user": "ObjectiveSplat",
             "link": "https://youtu.be/Iyy2m07Ab24",
             "percent": 100,
             "hz": 120
+        },
+        {
+            "user": "ramanoo2",
+            "link": "https://youtu.be/k3fleRwqmR0?si=AP0IXd6o8LCYECRt",
+            "percent": 100,
+            "hz": 60
         },
         {
             "user": "Blue_BetterGD",
