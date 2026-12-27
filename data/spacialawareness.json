@@ -7,7 +7,7 @@
     ],
     "verifier": "GhaztGD",
     "verification": "https://www.youtube.com/watch?v=FEkQFnX7mjY",
-    "percentToQualify": "59",
+    "percentToQualify": 59,
     "records": [
         {
             "user": "Aliqabalasad2305",
@@ -86,6 +86,12 @@
             "link": "https://youtu.be/w-fb3Tlmj3o?is=8xFbLgl2waIF99TR",
             "percent": 100,
             "hz": 60
+        },
+        {
+            "user": "hsusvahaussbav",
+            "link": "https://youtu.be/WozYMBTkdgI",
+            "percent": 67,
+            "hz": 120
         }
     ]
 }
