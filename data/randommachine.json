@@ -1,0 +1,19 @@
+{
+    "id": 2292863,
+    "name": "Random Machine",
+    "author": "tetsutetsu_BB",
+    "creators": [
+        "tetsutetsu_BB"
+    ],
+    "verifier": "tetsutetsu_BB",
+    "verification": "https://youtu.be/mMKlHQh1pKY?si=AHx5IJVqenNsZIO7",
+    "percentToQualify": 55,
+    "records": [
+        {
+            "user": "ramanoo2",
+            "link": "https://youtu.be/H0Zm3Q4q1Qc?si=sDoOxdbSVFvFsXSv",
+            "percent": 100,
+            "hz": 60
+        }
+    ]
+}

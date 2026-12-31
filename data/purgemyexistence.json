@@ -1,0 +1,19 @@
+{
+    "id": 3308139,
+    "name": "Purge My Existence",
+    "author": "Superhaccylacey",
+    "creators": [
+        "Superhaccylacey"
+    ],
+    "verifier": "Superhaccylacey",
+    "verification": "https://youtu.be/9lEwnHddpXI?si=Hjc2_3m4fLDO-Sua",
+    "percentToQualify": 56,
+    "records": [
+        {
+            "user": "Erik_01216",
+            "link": "https://youtu.be/6ZyRuKVgHoM?si=a3KhN1TDpZ6oZRVG",
+            "percent": 100,
+            "hz": 60
+        }
+    ]
+}
