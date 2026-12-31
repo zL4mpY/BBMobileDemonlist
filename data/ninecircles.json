@@ -1,5 +1,5 @@
 {
-    "id": "118435",
+    "id": 118435,
     "name": "Nine circles",
     "author": "kostasfilippos2",
     "creators": [
@@ -7,7 +7,7 @@
     ],
     "verifier": "kostasfilippos2",
     "verification": "https://youtu.be/lTtYWQ0gbjQ",
-    "percentToQualify": "53",
+    "percentToQualify": 53,
     "records": [
         {
             "user": "kostasfilippos2",
@@ -193,6 +193,12 @@
             "user": "KarmaGMD",
             "link": "https://youtu.be/r7iS14nk0mM?si=t1wBxLNwn1Ktr-1e",
             "percent": 88,
+            "hz": 60
+        },
+        {
+            "user": "matiaschiles31",
+            "link": "https://youtu.be/DbhkIcZZDLg?si=xSSH4oJUmBPnUo2L",
+            "percent": 100,
             "hz": 60
         }
     ]
